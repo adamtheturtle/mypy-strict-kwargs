@@ -352,6 +352,17 @@ hooks = [
     require_serial = true
   },
   {
+    id = "no-tuple-returns",
+    name = "no-tuple-returns",
+    entry = "uv run --group=dev no-tuple-returns",
+    language = "python",
+    files = { glob = "src/**" },
+    types_or = ["python", "pyi"],
+    additional_dependencies = ["uv==0.11.7"],
+    stages = ["pre-commit"],
+    require_serial = true
+  },
+  {
     id = "vale-sync",
     name = "vale sync",
     entry = "uv run --group=dev vale sync",
