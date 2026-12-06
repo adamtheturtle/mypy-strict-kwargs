@@ -3037,17 +3037,28 @@ class _PendingSuperCall:
     spread_lengths: dict[int, int]
 
 
-_PendingSuperCalls = dict[tuple[str, int, int], _PendingSuperCall]
+@dataclass(frozen=True, kw_only=True)
+class _PendingSuperCallKey:
+    """The source location that identifies a pending super call."""
+
+    path: str
+    line: int
+    column: int
+
+
+_PendingSuperCalls = dict[_PendingSuperCallKey, _PendingSuperCall]
 
 
 def _pending_super_call_key(
     *,
     path: str,
     expr: CallExpr,
-) -> tuple[str, int, int]:
+) -> _PendingSuperCallKey:
     """Return the key identifying a ``super()`` call expression."""
     callee = expr.callee
-    return (path, callee.line, callee.column)
+    return _PendingSuperCallKey(
+        path=path, line=callee.line, column=callee.column
+    )
 
 
 def _instance_call_signature(*, instance: Instance) -> FunctionLike | None:
@@ -3082,7 +3093,9 @@ def _check_pending_super_call(
         return attribute_type_from_hooks
 
     pending = pending_super_calls.get(
-        (ctx.api.path, context.line, context.column)
+        _PendingSuperCallKey(
+            path=ctx.api.path, line=context.line, column=context.column
+        )
     )
     if pending is None:
         return attribute_type_from_hooks
