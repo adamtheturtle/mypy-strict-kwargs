@@ -996,7 +996,7 @@ def _transform_callable_type(
     )
 
 
-def _super_method_name(expr: CallExpr) -> str | None:
+def _super_method_name(*, expr: CallExpr) -> str | None:
     """Return the method name for a ``super().method(...)`` call."""
     match expr.callee:
         case SuperExpr(name=name):
