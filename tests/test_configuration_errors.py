@@ -60,7 +60,7 @@ def test_toml_scalar_tool_section(tmp_path: Path) -> None:
     options.config_file = str(object=config_file)
 
     with pytest.raises(expected_exception=CompileError) as error:
-        _ = KeywordOnlyPlugin(options=options)
+        _ = KeywordOnlyPlugin(options)
 
     expected_message = (
         f"{config_file}: [tool.mypy_strict_kwargs]: "

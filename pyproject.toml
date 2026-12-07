@@ -416,17 +416,3 @@ whitelines = 1
 [tool.no_defaults]
 private_only = true
 per_file_enforcement."tests/**" = "all"
-
-[tool.strict_kwargs]
-# Existing callable contracts retained during the KW003 rollout.
-ignore_definitions = [
-    "src.mypy_strict_kwargs.plugin.KeywordOnlyPlugin.__init__",
-    "src.mypy_strict_kwargs.plugin._check_overload_function_call",
-    "src.mypy_strict_kwargs.plugin._check_overload_method_call",
-    "src.mypy_strict_kwargs.plugin._check_pending_super_call",
-    "src.mypy_strict_kwargs.plugin._check_super_method_calls",
-    "src.mypy_strict_kwargs.plugin._transform_function_signature",
-    "src.mypy_strict_kwargs.plugin._transform_method_signature",
-    "src.mypy_strict_kwargs.plugin._transform_signature",
-    "src.mypy_strict_kwargs.plugin.plugin",
-]
