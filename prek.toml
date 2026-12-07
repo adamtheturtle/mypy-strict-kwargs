@@ -307,6 +307,15 @@ hooks = [
     additional_dependencies = ["uv==0.11.7"]
   },
   {
+    id = "format-dedent",
+    name = "Format multiline strings with dedent",
+    entry = "uv run --isolated --python 3.14 --only-group format-dedent format-dedent --add-dedent --write --keyword-argument --line-length 79",
+    language = "python",
+    additional_dependencies = ["uv==0.13.10"],
+    types = ["python"],
+    files = { glob = "**/*.py" },
+  },
+  {
     id = "ruff-check-fix",
     name = "Ruff check fix",
     entry = "uv run --group=dev -m ruff check --fix",
