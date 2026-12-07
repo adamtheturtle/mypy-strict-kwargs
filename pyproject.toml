@@ -75,7 +75,7 @@ dev = [
     "shfmt-py==4.2.0",
     "snapper-fmt==0.11.10",
     "sphinx-lint==1.0.2",
-    "strict-kwargs==2026.11.14",
+    "strict-kwargs==2026.12.7.post1",
     "towncrier==26.9.0",
     "ty==1.0.0",
     "vale==3.29.0.0",
@@ -422,3 +422,7 @@ whitelines = 1
 [tool.no_defaults]
 private_only = true
 per_file_enforcement."tests/**" = "all"
+
+[tool.strict_kwargs]
+require_explicit_parameter_kinds = true
+definition_paths = [ "src" ]

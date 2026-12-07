@@ -12,7 +12,7 @@ def test_no_config_file() -> None:
     """
     options = Options()
 
-    plugin = KeywordOnlyPlugin(options=options)
+    plugin = KeywordOnlyPlugin(options)
 
     assert plugin.get_base_class_hook(fullname="test.Base") is not None
     assert plugin.get_function_signature_hook(fullname="test.func") is not None

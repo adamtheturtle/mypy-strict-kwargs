@@ -793,8 +793,9 @@ def _preserved_positional_argument_count_for_method(
 
 def _check_overload_function_call(
     ctx: FunctionContext,
-    fullname: str,
+    /,
     *,
+    fullname: str,
     ignore_names: list[str],
     star_formal_names: frozenset[str],
     default_hook: _FunctionHook | None,
@@ -815,8 +816,9 @@ def _check_overload_function_call(
 
 def _check_overload_method_call(
     ctx: MethodContext,
-    fullname: str,
+    /,
     *,
+    fullname: str,
     ignore_names: list[str],
     star_formal_names: frozenset[str],
     default_hook: _MethodHook | None,
@@ -836,9 +838,9 @@ def _check_overload_method_call(
 
 
 def _transform_signature(
+    *,
     ctx: FunctionSigContext | MethodSigContext,
     fullname: str,
-    *,
     ignore_names: list[str],
     debug: bool,
     default_signature: CallableType,
@@ -886,8 +888,9 @@ def _transform_signature(
 
 def _transform_function_signature(
     ctx: FunctionSigContext,
-    fullname: str,
+    /,
     *,
+    fullname: str,
     ignore_names: list[str],
     debug: bool,
     default_hook: _FunctionSigHook | None,
@@ -908,8 +911,9 @@ def _transform_function_signature(
 
 def _transform_method_signature(
     ctx: MethodSigContext,
-    fullname: str,
+    /,
     *,
+    fullname: str,
     ignore_names: list[str],
     debug: bool,
     default_hook: _MethodSigHook | None,
@@ -996,7 +1000,7 @@ def _transform_callable_type(
     )
 
 
-def _super_method_name(expr: CallExpr) -> str | None:
+def _super_method_name(*, expr: CallExpr) -> str | None:
     """Return the method name for a ``super().method(...)`` call."""
     match expr.callee:
         case SuperExpr(name=name):
@@ -3070,6 +3074,7 @@ def _instance_call_signature(*, instance: Instance) -> FunctionLike | None:
 
 def _check_pending_super_call(
     ctx: AttributeContext,
+    /,
     *,
     fullname: str,
     ignore_names: list[str],
@@ -3226,6 +3231,7 @@ def _module_assigned_lengths(
 
 def _check_super_method_calls(
     ctx: ClassDefContext,
+    /,
     *,
     ignore_names: list[str],
     module_lengths: dict[str, dict[str, int]],
@@ -3460,7 +3466,7 @@ class KeywordOnlyPlugin(Plugin):
     arguments.
     """
 
-    def __init__(self, options: Options) -> None:
+    def __init__(self, options: Options, /) -> None:
         """Configure the plugin.
 
         This is not friendly to errors yet.
@@ -3602,7 +3608,7 @@ class KeywordOnlyPlugin(Plugin):
         )
 
 
-def plugin(version: str) -> type[KeywordOnlyPlugin]:
+def plugin(version: str, /) -> type[KeywordOnlyPlugin]:
     """Plugin entry point."""
     del version  # to satisfy vulture
     return KeywordOnlyPlugin
