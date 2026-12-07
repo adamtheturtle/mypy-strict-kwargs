@@ -6,7 +6,7 @@ from textwrap import dedent
 from mypy import api
 
 
-def test_plugin_configuration_invalidates_cache(tmp_path: Path) -> None:
+def test_plugin_configuration_invalidates_cache(*, tmp_path: Path) -> None:
     """Changing plugin options rechecks otherwise fresh modules."""
     source_path = tmp_path / "example.py"
     _ = source_path.write_text(
