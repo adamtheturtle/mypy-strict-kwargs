@@ -124,7 +124,7 @@ from typing_extensions import override
 _CallExprContainer = Expression | Statement
 
 
-@dataclass(frozen=False, kw_only=True)
+@dataclass(frozen=True, kw_only=True)
 class _Scope:
     """Names bound while collecting calls from one Python scope."""
 
@@ -254,7 +254,7 @@ class _CollectedCalls(list[CallExpr]):
         A ``nonlocal`` declaration binds nothing by itself; it says that
         assignments belong to an enclosing function scope.
         """
-        self._scopes[-1].nonlocal_names |= names
+        self._scopes[-1].nonlocal_names.update(names)
 
     def bind(self, names: set[str], /) -> None:
         """Record names bound by the scope being collected."""
@@ -268,8 +268,8 @@ class _CollectedCalls(list[CallExpr]):
         name resolving to an enclosing scope.
         """
         scope = self._scopes[-1]
-        scope.names |= names
-        scope.global_names |= names
+        scope.names.update(names)
+        scope.global_names.update(names)
 
     def bind_length(self, *, name: str, length: int | None) -> None:
         """Record the length a name is assigned in this scope.
