@@ -124,7 +124,7 @@ from typing_extensions import override
 _CallExprContainer = Expression | Statement
 
 
-@dataclass(kw_only=True)
+@dataclass(frozen=False, kw_only=True)
 class _Scope:
     """Names bound while collecting calls from one Python scope."""
 
