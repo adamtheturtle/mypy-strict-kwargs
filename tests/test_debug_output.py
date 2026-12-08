@@ -68,6 +68,7 @@ def _debug_names(
 
 
 def test_called_fullnames_are_written(
+    *,
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -82,6 +83,7 @@ def test_called_fullnames_are_written(
 
 
 def test_typeshed_names_are_not_written(
+    *,
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:

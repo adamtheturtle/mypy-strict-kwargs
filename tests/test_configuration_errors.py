@@ -34,7 +34,7 @@ def _run_mypy(*, tmp_path: Path, config: str, config_name: str) -> str:
     return stderr.removeprefix(f"{config_path}: ")
 
 
-def test_toml_scalar_plugin_section(tmp_path: Path) -> None:
+def test_toml_scalar_plugin_section(*, tmp_path: Path) -> None:
     """A scalar plugin section is reported as a configuration error."""
     stderr = _run_mypy(
         tmp_path=tmp_path,
@@ -50,7 +50,7 @@ def test_toml_scalar_plugin_section(tmp_path: Path) -> None:
     assert stderr == "[tool.mypy_strict_kwargs]: expected a table\n"
 
 
-def test_toml_scalar_tool_section(tmp_path: Path) -> None:
+def test_toml_scalar_tool_section(*, tmp_path: Path) -> None:
     """A scalar ``tool`` value is rejected by the plugin configuration
     reader.
     """
@@ -69,7 +69,7 @@ def test_toml_scalar_tool_section(tmp_path: Path) -> None:
     assert error.value.messages == [expected_message]
 
 
-def test_toml_ignore_names_string(tmp_path: Path) -> None:
+def test_toml_ignore_names_string(*, tmp_path: Path) -> None:
     """A string ``ignore_names`` is reported as a configuration error."""
     stderr = _run_mypy(
         tmp_path=tmp_path,
@@ -89,7 +89,7 @@ def test_toml_ignore_names_string(tmp_path: Path) -> None:
     assert stderr == expected
 
 
-def test_toml_ignore_names_non_string_item(tmp_path: Path) -> None:
+def test_toml_ignore_names_non_string_item(*, tmp_path: Path) -> None:
     """A non-string ``ignore_names`` item is a configuration error."""
     stderr = _run_mypy(
         tmp_path=tmp_path,
@@ -109,7 +109,7 @@ def test_toml_ignore_names_non_string_item(tmp_path: Path) -> None:
     assert stderr == expected
 
 
-def test_toml_debug_string(tmp_path: Path) -> None:
+def test_toml_debug_string(*, tmp_path: Path) -> None:
     """A string ``debug`` value is reported as a configuration error."""
     stderr = _run_mypy(
         tmp_path=tmp_path,
@@ -125,7 +125,7 @@ def test_toml_debug_string(tmp_path: Path) -> None:
     assert stderr == '[tool.mypy_strict_kwargs]: "debug" must be a boolean\n'
 
 
-def test_ini_debug_not_a_boolean(tmp_path: Path) -> None:
+def test_ini_debug_not_a_boolean(*, tmp_path: Path) -> None:
     """A non-boolean INI ``debug`` value is a configuration error."""
     stderr = _run_mypy(
         tmp_path=tmp_path,
