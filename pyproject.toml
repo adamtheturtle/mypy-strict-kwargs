@@ -8,7 +8,7 @@ requires = [
 [project]
 name = "mypy-strict-kwargs"
 description = "Enforce using keyword arguments where possible."
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 keywords = [
     "mypy",
 ]
@@ -205,7 +205,7 @@ lint.preview = true
 # We ignore invalid names because:
 # - We want to use generated module names, which may not be valid, but are never seen.
 "MESSAGES CONTROL".per-file-ignores = [
-    "doccmd_README_rst_*.py:invalid-name",
+    "doccmd_README_md_*.py:invalid-name",
 ]
 DEPRECATED_BUILTINS.bad-functions = [
     # Use Pylint until Ruff can ban bare builtin calls, or until custom rules
