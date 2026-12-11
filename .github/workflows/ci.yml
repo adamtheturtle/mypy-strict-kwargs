@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
+        python-version: ['3.13', '3.14', '3.15']
         platform: [ubuntu-latest, windows-latest]
 
     runs-on: ${{ matrix.platform }}
@@ -50,7 +50,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
-  # Python 3.11-3.13 cannot parse template strings, so only the Python 3.14
+  # Python 3.13 cannot parse template strings, so only the Python 3.14
   # jobs can cover their AST traversal. Combine every job before checking 100%.
   coverage:
     name: Combine and check coverage

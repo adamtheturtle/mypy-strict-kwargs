@@ -39,7 +39,7 @@ Installation
 
    pip install mypy-strict-kwargs
 
-This is tested on Python 3.11+.
+This is tested on Python 3.13+.
 
 Configure ``mypy`` to use the plugin
 ------------------------------------
