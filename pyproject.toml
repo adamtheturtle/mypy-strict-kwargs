@@ -321,7 +321,7 @@ ignore = [
 
 [tool.vulture]
 # Duplicate some of .gitignore
-exclude = [ ".venv" ]
+exclude = [ "*/doccmd_*.py", "*/doccmd_*/*", ".venv" ]
 ignore_names = [
     # mypy hooks:
     # https://mypy.readthedocs.io/en/latest/extending_mypy.html#current-list-of-plugin-hooks.
