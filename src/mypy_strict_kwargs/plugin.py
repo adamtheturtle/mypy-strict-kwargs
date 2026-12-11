@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, time
 from functools import partial
 from pathlib import Path
-from typing import NoReturn, TypeGuard, assert_never
+from typing import NoReturn, TypeGuard, assert_never, override
 
 from mypy.errorcodes import CALL_ARG
 from mypy.errors import CompileError
@@ -119,7 +119,6 @@ from mypy.types import (
     UnpackType,
     get_proper_type,
 )
-from typing_extensions import override
 
 _CallExprContainer = Expression | Statement
 
