@@ -1547,8 +1547,8 @@
             def inner() -> None:
                 try:
                     pass
-                except Exception as args:  # type: ignore[assignment]
-                    super(Child, self).method(*args)  # type: ignore[misc]
+                except Exception as args:  # mypy: ignore[assignment]
+                    super(Child, self).method(*args)  # mypy: ignore[misc]
 
         def match_capture(self, args: tuple[int, int]) -> None:
             def inner() -> None:
@@ -1566,7 +1566,7 @@
             def inner() -> None:
                 match {"a": [1]}:
                     case {**args}:
-                        super(Child, self).method(*args)  # type: ignore[arg-type]
+                        super(Child, self).method(*args)  # mypy: ignore[arg-type]
 
         def match_sequence_capture(self, args: tuple[int, int]) -> None:
             def inner() -> None:
@@ -1614,27 +1614,27 @@
                     super(Child, self).method(*args)
 
         def decorated_function(self, args: tuple[int, int]) -> None:
-            @decorate  # type: ignore[no-redef]
+            @decorate  # mypy: ignore[no-redef]
             def args() -> None:
                 pass
 
             super(Child, self).method(*args)
 
         def class_definition(self, args: tuple[int, int]) -> None:
-            class args:  # type: ignore[no-redef]
+            class args:  # mypy: ignore[no-redef]
                 pass
 
-            super(Child, self).method(*args)  # type: ignore[misc]
+            super(Child, self).method(*args)  # mypy: ignore[misc]
 
         def imported_name(self, args: tuple[int, int]) -> None:
-            import glob as args  # type: ignore[no-redef,assignment]
+            import glob as args  # mypy: ignore[no-redef,assignment]
 
-            super(Child, self).method(*args)  # type: ignore[misc]
+            super(Child, self).method(*args)  # mypy: ignore[misc]
 
         def imported_from_name(self, args: tuple[int, int]) -> None:
-            from glob import glob as args  # type: ignore[no-redef,assignment]
+            from glob import glob as args  # mypy: ignore[no-redef,assignment]
 
-            super(Child, self).method(*args)  # type: ignore[misc]
+            super(Child, self).method(*args)  # mypy: ignore[misc]
 
         def still_reported(self, args: tuple[int, int]) -> None:
             super(Child, self).method(*args)
@@ -1893,7 +1893,7 @@
     Alias = B2
     FinalAlias: Final = B2
     NotAClass = 1
-    CyclicAlias: Final = CyclicAlias  # type: ignore[misc, name-defined, used-before-def]
+    CyclicAlias: Final = CyclicAlias  # mypy: ignore[misc, name-defined, used-before-def]
 
     for LoopAlias in (B2,):
         pass
@@ -1918,7 +1918,7 @@
             super(D, self).method(1)
 
         def not_a_class(self) -> None:
-            super(NotAClass, self).method(1)  # type: ignore[arg-type, call-arg]
+            super(NotAClass, self).method(1)  # mypy: ignore[arg-type, call-arg]
 
         def cyclic(self) -> None:
             super(CyclicAlias, self).method(1)
@@ -2062,7 +2062,7 @@
             super().positional_only(1)
             super().assigned_function(value=1)
             super().decorated_call(1)
-            super().not_callable(1)  # type: ignore[operator]
+            super().not_callable(1)  # mypy: ignore[operator]
             super().field
             super().any_member(1)
   out: |-
@@ -2299,7 +2299,7 @@
                 super().method(*args)
 
         def unknown_iterable(self, values: object) -> None:
-            for args in values:  # type: ignore[attr-defined]
+            for args in values:  # mypy: ignore[attr-defined]
                 super().method(*args)
 
         def fixed_tuple_of_tuples(self, values: tuple[tuple[int], tuple[int]]) -> None:
@@ -2308,7 +2308,7 @@
 
         def mapping(self, values: dict[str, tuple[int]]) -> None:
             for args in values:
-                super().method(*args)  # type: ignore[misc]
+                super().method(*args)  # mypy: ignore[misc]
 
         def shadowed_iterable(self, values: tuple[tuple[int], ...]) -> None:
             def inner() -> None:
@@ -2397,7 +2397,7 @@
             super().method(*self.variable)
 
         def untyped_call(self) -> None:
-            super().method(*untyped())  # type: ignore[no-untyped-call]
+            super().method(*untyped())  # mypy: ignore[no-untyped-call]
 
         def selected_callee(self) -> None:
             super().method(*[get_args][0]())
@@ -2506,7 +2506,7 @@
                 super().method(*args)
 
         def unannotated_manager(self) -> None:
-            with unannotated() as args:  # type: ignore[no-untyped-call]
+            with unannotated() as args:  # mypy: ignore[no-untyped-call]
                 super().method(*args)
 
         def decorated_plain_manager(self) -> None:
@@ -2545,7 +2545,7 @@
         def nonlocal_assignment(self, args: tuple[int, int]) -> None:
             def inner() -> None:
                 nonlocal args
-                args = (1,)  # type: ignore[assignment]
+                args = (1,)  # mypy: ignore[assignment]
 
             super(Child, self).method(*args)
 
@@ -2666,7 +2666,7 @@
         def rebound(self, args: tuple[int, int]) -> None:
             def inner() -> None:
                 nonlocal args
-                args = [1]  # type: ignore[assignment]
+                args = [1]  # mypy: ignore[assignment]
 
             super(Child, self).method(*args)
 
@@ -2684,7 +2684,7 @@
             def middle() -> None:
                 def inner() -> None:
                     nonlocal values
-                    values = [1]  # type: ignore[assignment]
+                    values = [1]  # mypy: ignore[assignment]
 
             super(Child, self).method(*values)
 
@@ -2787,7 +2787,7 @@
         def walrus_nonlocal(self, args: tuple[int, int]) -> None:
             def inner() -> None:
                 nonlocal args
-                if args := (1,):  # type: ignore[assignment]
+                if args := (1,):  # mypy: ignore[assignment]
                     pass
 
             super(Child, self).method(*args)
