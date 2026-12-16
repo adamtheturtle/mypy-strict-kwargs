@@ -74,7 +74,7 @@ dev = [
     "shfmt-py==4.3.0",
     "snapper-fmt==0.12.0",
     "sphinx-lint==1.1.0",
-    "strict-kwargs==2026.12.7.post4",
+    "strict-kwargs==2026.12.12",
     "towncrier==26.9.0",
     "ty==1.4.0",
     "vale==3.29.0.0",
