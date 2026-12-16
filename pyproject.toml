@@ -63,6 +63,7 @@ dev = [
     "pyright==1.1.414",
     "pyroma==5.0.1",
     "pytest==9.2.0",
+    "pytest-fail-on-skip==2026.12.16",
     "pytest-mypy-plugins==4.1.0",
     "pyyaml==6.0.4",
     "ruff==0.17.7",
@@ -380,6 +381,7 @@ analysis.strict-generic-narrowing = true
 #  * --mypy-same-process
 #  * The help documentation says that this "will create problems with import cache"
 addopts = [ "--mypy-same-process" ]
+fail_on_skip = [ "." ]
 log_cli = true
 xfail_strict = true
 

@@ -1795,7 +1795,6 @@
     main:73: error: Too many positional arguments for "two" of "Base"  [call-arg]
 
 - case: super_fixed_tuple_annotation_pep_695_aliases
-  skip: sys.version_info < (3, 12)
   mypy_config: |
     [mypy]
     plugins = mypy_strict_kwargs
