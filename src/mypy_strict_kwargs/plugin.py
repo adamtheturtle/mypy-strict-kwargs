@@ -688,14 +688,14 @@ def _overload_call_is_left_alone(
 
     # A decorator is applied by position: ``@deco`` has no syntax for
     # passing the decorated object by keyword.
-    # Mypy 2.5 uses the decorator expression as the context and
+    # ``mypy`` 2.5 uses the decorator expression as the context and
     # passes the decorated object as a synthetic argument.
     if isinstance(ctx.context, Decorator | ClassDef) or (
         len(ctx.args) > 0
         and len(ctx.args[0]) == 1
         and isinstance(ctx.args[0][0], TempNode)
-        and ctx.args[0][0].line == ctx.context.line
-        and ctx.args[0][0].column == ctx.context.column
+        and (ctx.args[0][0].line, ctx.args[0][0].column)
+        == (ctx.context.line, ctx.context.column)
     ):
         return True
 
