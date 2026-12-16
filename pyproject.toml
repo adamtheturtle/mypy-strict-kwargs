@@ -42,7 +42,7 @@ entry-points."mypy.plugins".mypy_strict_kwargs = "mypy_strict_kwargs.plugin:plug
 dev = [
     "actionlint-py==1.7.12.25",
     "check-manifest==0.51",
-    "click-compose==2026.9.16.1",
+    "click-compose==2026.12.12",
     "coverage==7.18.0",
     "deptry==0.25.1",
     "doc8==2.0.0",
