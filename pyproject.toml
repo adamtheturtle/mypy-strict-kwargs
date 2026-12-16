@@ -50,7 +50,7 @@ dev = [
     "doccmd==2026.12.10",
     "interrogate==1.7.0",
     "mypy==2.4.1",
-    "mypy-pytest-parametrize==2026.10.5.1",
+    "mypy-pytest-parametrize==2026.12.12",
     "no-defaults==2026.12.12",
     "no-tuple-returns==2026.12.7",
     "prek==0.6.1",
