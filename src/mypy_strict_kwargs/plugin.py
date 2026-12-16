@@ -69,6 +69,7 @@ from mypy.nodes import (
     SuperExpr,
     SymbolNode,
     TemplateStrExpr,
+    TempNode,
     TryStmt,
     TupleExpr,
     TypeAlias,
@@ -687,11 +688,15 @@ def _overload_call_is_left_alone(
 
     # A decorator is applied by position: ``@deco`` has no syntax for
     # passing the decorated object by keyword.
-    # ``mypy`` reports such an application against the decorated
-    # function (a ``Decorator``) or class (a ``ClassDef``) rather than
-    # against a call expression, and it applies no signature hook to it,
-    # so a non-overloaded decorator is left alone as well.
-    if isinstance(ctx.context, Decorator | ClassDef):
+    # Mypy 2.5 uses the decorator expression as the context and
+    # passes the decorated object as a synthetic argument.
+    if isinstance(ctx.context, Decorator | ClassDef) or (
+        len(ctx.args) > 0
+        and len(ctx.args[0]) == 1
+        and isinstance(ctx.args[0][0], TempNode)
+        and ctx.args[0][0].line == ctx.context.line
+        and ctx.args[0][0].column == ctx.context.column
+    ):
         return True
 
     # ``partial`` / ``partialmethod`` report against the wrapped callable
@@ -992,11 +997,7 @@ def _transform_callable_type(
         else:
             new_arg_kinds.append(kind)
 
-    return signature.copy_modified(
-        # Pyrefly does not yet model the checker library's FlexibleAlias here.
-        # See https://github.com/facebook/pyrefly/issues/1995.
-        arg_kinds=new_arg_kinds,  # pyrefly: ignore[bad-argument-type]
-    )
+    return signature.copy_modified(arg_kinds=new_arg_kinds)
 
 
 def _super_method_name(*, expr: CallExpr) -> str | None:

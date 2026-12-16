@@ -49,8 +49,8 @@ dev = [
     "doc8-inline-markup==2026.11.18.3",
     "doccmd==2026.12.10",
     "interrogate==1.7.0",
-    "mypy==2.4.1",
-    "mypy-pytest-parametrize==2026.12.12",
+    "mypy==2.5.0",
+    "mypy-pytest-parametrize",
     "no-defaults==2026.12.12",
     "no-tuple-returns==2026.12.7",
     "prek==0.6.1",
@@ -106,6 +106,9 @@ version_scheme = "post-release"
 # Remove this source override when the fix ships on PyPI.
 # https://github.com/15r10nk/format-dedent/issues/6
 sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
+# Use these commits until the mypy 2.5 fixes are released.
+sources.mypy-pytest-parametrize = { git = "https://github.com/adamtheturtle/mypy-pytest-parametrize.git", rev = "3a85ed747f64f90a171900243a95ba3a5d22fc54" }
+sources.no-tuple-returns = { git = "https://github.com/adamtheturtle/no-tuple-returns.git", rev = "1a64661a64a82ea3bfd859743801d612725a0307" }
 
 [tool.ruff]
 line-length = 79
