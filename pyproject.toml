@@ -73,7 +73,7 @@ dev = [
     # use it to lint shell commands in GitHub workflow files.
     "shellcheck-py==0.12.0.1",
     "shfmt-py==4.3.0",
-    "snapper-fmt==0.13.0",
+    "snapper-fmt==0.13.1",
     "sphinx-lint==1.1.0",
     "strict-kwargs==2026.12.12",
     "towncrier==26.9.0",
